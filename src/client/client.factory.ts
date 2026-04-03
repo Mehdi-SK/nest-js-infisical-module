@@ -1,8 +1,5 @@
 import { InfisicalSDK } from "@infisical/sdk";
-import {
-  InfisicalAuthError,
-  InfisicalError,
-} from "../errors/errors";
+import { InfisicalAuthError, InfisicalError } from "../errors/errors";
 import { InfisicalAuth } from "../types/infisical.types";
 import { authIsClient, authIsToken } from "../helpers/helpers";
 
@@ -33,6 +30,7 @@ export class ClientFactory {
       }
     }
   }
+
   constructor(auth: InfisicalAuth, baseUrl?: string) {
     try {
       this.infisicalClient = new InfisicalSDK({
@@ -44,5 +42,9 @@ export class ClientFactory {
         `Failed to initialize Infisical client with baseUrl: ${baseUrl}`,
       );
     }
+  }
+
+  getClient(): InfisicalSDK {
+    return this.infisicalClient;
   }
 }
