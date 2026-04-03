@@ -21,7 +21,7 @@ export interface InfisicalOptions {
   /**
    * The base URL for the Infisical service.
    */
-  baseUrl: string;
+  baseUrl?: string;
 
   /**
    * Authentication options. Can be either a token for token-based authentication
