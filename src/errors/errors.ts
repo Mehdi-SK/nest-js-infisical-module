@@ -1,7 +1,6 @@
 export class InfisicalError extends Error {
   constructor(
     message: string,
-    public code: string,
     public context?: Record<string, any>,
   ) {
     super(message);
@@ -12,7 +11,7 @@ export class InfisicalError extends Error {
 // Missing or invalid configuration (projectId, environment, auth type)
 export class InfisicalConfigError extends InfisicalError {
   constructor(message: string, context?: Record<string, any>) {
-    super(message, 'CONFIG_ERROR', context);
+    super(message, context);
     this.name = 'InfisicalConfigError';
   }
 }
@@ -20,7 +19,7 @@ export class InfisicalConfigError extends InfisicalError {
 // Authentication failed (invalid token, rejected credentials)
 export class InfisicalAuthError extends InfisicalError {
   constructor(message: string, context?: Record<string, any>) {
-    super(message, 'AUTH_ERROR', context);
+    super(message, context);
     this.name = 'InfisicalAuthError';
   }
 }
@@ -28,7 +27,7 @@ export class InfisicalAuthError extends InfisicalError {
 // Network/HTTP failure (timeout, 5xx, connectivity)
 export class InfisicalNetworkError extends InfisicalError {
   constructor(message: string, public statusCode?: number, context?: Record<string, any>) {
-    super(message, 'NETWORK_ERROR', context);
+    super(message, context);
     this.name = 'InfisicalNetworkError';
   }
 }
