@@ -1,5 +1,5 @@
 import { debugLog } from './infisical.logger';
-import { InfisicalSecretItem } from './infisical.types';
+import { InfisicalSecretItem } from './types/infisical.types';
 
 export async function fetchInfisicalSecrets(options: {
   baseUrl: string;

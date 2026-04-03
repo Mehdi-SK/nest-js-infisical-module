@@ -1,2 +1,2 @@
 export { loadInfisical } from './load-infisical';
-export type { InfisicalOptions } from './infisical.types';
+export type { InfisicalOptions } from './types/infisical.types';

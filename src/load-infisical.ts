@@ -1,5 +1,5 @@
 import dotenv from 'dotenv';
-import { InfisicalOptions } from './infisical.types';
+import { InfisicalOptions } from './types/infisical.types';
 import { fetchInfisicalSecrets } from './infisical.http';
 import { fetchUniversalAuthToken } from './infisical.auth';
 import { debugLog } from './infisical.logger';
